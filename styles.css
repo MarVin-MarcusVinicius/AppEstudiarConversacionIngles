@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  /* Usamos dvh para que en móviles el teclado no rompa el diseño */
+  height: 100vh;
+  height: 100dvh; 
+  background-image: url("images/fundo3.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  display: flex;
+  justify-content: center;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.app {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  /* Max-width mayor para que en PC no se vea tan estrecho */
+  max-width: 600px; 
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+}
+
+h1 {
+  text-align: center;
+  margin: 10px 0 5px 0;
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  text-align: center;
+  opacity: 0.9;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+/* Área de chat dinámica */
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  margin: 10px 0;
+  padding-right: 5px; /* Espacio para el scroll */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Estilo de los globos de mensajes */
+.chat div {
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  max-width: 85%;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.bot {
+  background: rgba(255, 255, 255, 0.2);
+  align-self: flex-start; /* Alinea a la izquierda */
+  border-bottom-left-radius: 2px;
+}
+
+.user {
+  background: #00c2ff;
+  color: black;
+  align-self: flex-end; /* Alinea a la derecha */
+  border-bottom-right-radius: 2px;
+}
+
+.translation {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  margin-top: 5px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 4px;
+}
+
+/* Controles de entrada */
+.controls {
+  display: flex;
+  gap: 8px;
+  background: rgba(0,0,0,0.2);
+  padding: 10px;
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.9);
+  color: black;
+  font-size: 16px; /* Evita zoom automático en iPhone */
+}
+
+input:focus {
+  outline: 2px solid #00c2ff;
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #00c2ff;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #00a8dd;
+}
+
+
+
+/* --- MEDIA QUERIES PARA ADAPTABILIDAD --- */
+
+/* Ajustes para pantallas muy pequeñas (Móviles) */
+@media (max-width: 400px) {
+  h1 { font-size: 1.4rem; }
+  .chat div { max-width: 90%; }
+  .app { padding: 10px; }
+}
+
+/* Ajustes para tablets o PC */
+@media (min-width: 768px) {
+  .app {
+    margin: 20px auto;
+    height: 90vh; /* En PC no necesita ocupar todo el alto */
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+}
+
+footer{
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 0.9rem;
+}
